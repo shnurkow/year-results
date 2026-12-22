@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Установщик скилла «Итоги года» для Claude Code (macOS и Linux).
+# Установщик скилла «Итоги года» для Claude Code и Codex (macOS и Linux).
 # Одной командой:   curl -fsSL https://raw.githubusercontent.com/shnurkow/year-results/main/install.sh | bash
 # Из скачанной папки: bash install.sh   (без модели: YEAR_RESULTS_NO_MODEL=1 bash install.sh)
 # Что делает: ставит Node.js, Python и ffmpeg (на macOS через Homebrew, его тоже ставит при необходимости;
 # на Debian и Ubuntu через apt), копирует скилл
-# в папку скиллов Claude Code, создаёт в нём папку .venv с Pillow и faster-whisper и скачивает модель расшифровки речи (около 1,6 ГБ).
+# в папку скиллов Claude Code, даёт на неё ссылку в ~/.agents/skills (там скиллы ищет Codex), создаёт в нём папку .venv с Pillow и faster-whisper и скачивает модель расшифровки речи (около 1,6 ГБ).
 set -euo pipefail
 # Всё тело — в функции main: при запуске через curl | bash оболочка сначала прочтёт скрипт целиком.
 # Иначе программы, которые читают ввод (например brew), «съедают» оставшиеся строки установщика.
@@ -65,6 +65,12 @@ if [ "$SRC" != "$(cd "$DEST" && pwd -P)" ]; then
   (cd "$SRC" && tar cf - --exclude=.git --exclude=.venv .) | (cd "$DEST" && tar xf -)
 fi
 
+# Codex ищет скиллы в ~/.agents/skills: ставим туда ссылку, чтобы копия была одна
+LINK="$HOME/.agents/skills/year-results"
+mkdir -p "$(dirname "$LINK")"
+if [ -L "$LINK" ] || [ ! -e "$LINK" ]; then ln -sfn "$(cd "$DEST" && pwd -P)" "$LINK"
+else echo "Папка $LINK уже есть и это не ссылка. Codex возьмёт скилл из неё. Удалите её и запустите установщик снова, чтобы он видел новую версию."; fi
+
 say "Ставлю Pillow и faster-whisper"
 [ -x "$DEST/.venv/bin/python" ] || "$PY3" -m venv "$DEST/.venv"
 "$DEST/.venv/bin/python" -m pip install --disable-pip-version-check -q --upgrade pillow "faster-whisper>=1.1,<2"
@@ -77,6 +83,7 @@ fi
 say "Готово"
 echo "Скилл лежит в $DEST"
 [ -z "$NEWWIN" ] || echo "Сначала закройте это окно Терминала и откройте новое: так новые программы станут видны."
-echo "Дальше: откройте Claude Code в папке с экспортом чата и напишите /year-results"
+echo "Дальше откройте в папке с экспортом чата Claude Code и напишите /year-results"
+echo 'или откройте Codex и напишите $year-results сделай итоги года'
 }
 main "$@"

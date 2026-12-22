@@ -1,8 +1,9 @@
-﻿# Установщик скилла «Итоги года» для Claude Code (Windows 10 и 11).
+﻿# Установщик скилла «Итоги года» для Claude Code и Codex (Windows 10 и 11).
 # Одной командой в PowerShell:  iex ((irm https://raw.githubusercontent.com/shnurkow/year-results/main/install.ps1) -replace '^\uFEFF')
 # (-replace убирает метку UTF-8 в начале файла: без неё Windows PowerShell 5.1 читает русский текст неверно, а с ней не работает iex)
 # Из скачанной папки:           powershell -ExecutionPolicy Bypass -File install.ps1 [-NoModel] [-Model large-v3-turbo]
 # Что делает: ставит Node.js, Python и ffmpeg (через winget), копирует скилл в папку скиллов Claude Code,
+# даёт на неё ссылку в ~/.agents/skills (там скиллы ищет Codex),
 # создаёт в нём папку .venv с Pillow и faster-whisper и скачивает модель расшифровки речи (около 1,6 ГБ).
 param([string]$Model = 'large-v3-turbo', [switch]$NoModel)
 & {
@@ -57,6 +58,16 @@ try {
   }
   if ($tmp) { Remove-Item $tmp -Recurse -Force }
 
+  # Codex ищет скиллы в ~/.agents/skills: ставим туда ссылку, чтобы копия была одна
+  $link = Join-Path $HOME '.agents\skills\year-results'
+  $old = Get-Item $link -Force -ErrorAction SilentlyContinue
+  if ($old -and $old.LinkType) { $old.Delete(); $old = $null } # удаляется только ссылка
+  if ($old) { Write-Host "Папка $link уже есть и это не ссылка. Codex возьмёт скилл из неё. Удалите её и запустите установщик снова, чтобы он видел новую версию." -ForegroundColor Yellow }
+  else {
+    New-Item -ItemType Directory -Force (Split-Path $link) | Out-Null
+    New-Item -ItemType Junction -Path $link -Target $Dest | Out-Null
+  }
+
   Say 'Ставлю Pillow и faster-whisper'
   $vpy = Join-Path $Dest '.venv\Scripts\python.exe'
   if (-not (Test-Path $vpy)) { & $py -m venv (Join-Path $Dest '.venv'); Check 'Создать .venv' }
@@ -70,7 +81,8 @@ try {
 
   Say 'Готово'
   Write-Host "Скилл лежит в $Dest"
-  Write-Host 'Дальше: откройте Claude Code в папке с экспортом чата и напишите /year-results'
+  Write-Host 'Дальше откройте в папке с экспортом чата Claude Code и напишите /year-results'
+  Write-Host 'или откройте Codex и напишите $year-results сделай итоги года'
 } catch {
   Write-Host "`nОшибка: $($_.Exception.Message)" -ForegroundColor Red
   Write-Host 'Исправьте причину и запустите установщик снова: готовые шаги он пропустит.'

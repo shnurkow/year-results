@@ -42,8 +42,10 @@ if eng == 'auto':
     except ImportError: eng = 'openai'
 if eng == 'faster':
     from faster_whisper import WhisperModel
-    model = WhisperModel(a.model or 'large-v3-turbo', device=dev, compute_type='float16' if dev == 'cuda' else 'int8',
-                         cpu_threads=max(1, (os.cpu_count() or 4) - 2))
+    load = lambda local: WhisperModel(a.model or 'large-v3-turbo', device=dev, compute_type='float16' if dev == 'cuda' else 'int8',
+                                      cpu_threads=max(1, (os.cpu_count() or 4) - 2), local_files_only=local)
+    try: model = load(True)   # модель уже скачана: интернет не нужен (в Codex он закрыт)
+    except Exception: model = load(False)
     def run(wav):
         import wave, numpy as np  # WAV читается напрямую: встроенное чтение faster-whisper ломается на новых версиях PyAV
         with wave.open(wav, 'rb') as f: pcm = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32) / 32768

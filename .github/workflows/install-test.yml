@@ -27,3 +27,11 @@ jobs:
         run: bash .github/smoke.sh "$CLAUDE_CONFIG_DIR/skills/year-results"
       - name: Итоги выдуманных групп (друзья и рабочий чат)
         run: node .github/kinds.js "$CLAUDE_CONFIG_DIR/skills/year-results"
+      - name: Codex видит скилл
+        run: |
+          test -f "$HOME/.agents/skills/year-results/SKILL.md"
+          curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
+          export PATH="$HOME/.local/bin:$PATH"
+          mkdir -p "$RUNNER_TEMP/chat" && cd "$RUNNER_TEMP/chat"
+          codex debug prompt-input 'сделай итоги года' > "$RUNNER_TEMP/prompt.json"
+          grep -q 'year-results/SKILL.md' "$RUNNER_TEMP/prompt.json"
