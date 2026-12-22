@@ -1,0 +1,27 @@
+# Ставит скилл командой из README на чистых компьютерах GitHub (Mac на чипе Apple с двумя последними версиями macOS и Linux)
+# и делает итоги крошечной выдуманной переписки: расшифровка, сборка страницы, проверки.
+name: Проверка установки
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  install:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Отдельная папка Claude Code для проверки
+        run: echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude" >> "$GITHUB_ENV"
+      - name: Синтез речи для проверки (только Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Установка, как у человека (curl | bash)
+        run: cat install.sh | bash
+      - name: Итоги выдуманной пары
+        run: bash .github/smoke.sh "$CLAUDE_CONFIG_DIR/skills/year-results"
