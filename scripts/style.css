@@ -30,6 +30,7 @@ h2{font-size:clamp(2.3rem,9vw,5.4rem);font-weight:800;line-height:1;letter-spaci
 .card{flex:none;width:min(76vw,290px);min-height:380px;border-radius:26px;padding:24px;display:flex;flex-direction:column;scroll-snap-align:start;background:var(--card)}
 .card .ck{font-weight:600}
 .card .cv{font:800 3.6rem/1 Un;letter-spacing:-.05em;margin:auto 0 18px}
+.card .cv.xs{font-size:1.5rem;letter-spacing:-.03em}
 .card .cv.sm{font-size:2.1rem;letter-spacing:-.03em}
 .card.A{background:#C9431C;color:#fff}.card.B{background:var(--B);color:#fff}.card.K{background:var(--ink);color:#fff}.card.G{background:var(--g);color:#fff}
 
@@ -150,3 +151,22 @@ dt{font-weight:700}
 .zv .b.A{background:#EEF1F6}
 .zph{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0 24px 24px}
 .zph img{width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:14px}
+
+/* группа: у каждого свой цвет, все пузыри слева, как в групповом чате */
+.A{--p:#B23A16}.B{--p:#2B59C3}.C{--p:#0E6F6A}.D{--p:#8A3FA0}.E{--p:#8A5A00}.F{--p:#B0286A}.H{--p:#3B6E1E}.I{--p:#6B3E26}.O{--p:#56607A}
+.card:is(.C,.D,.E,.F,.H,.I,.O){background:var(--p);color:#fff}
+.fT{fill:var(--g)}
+.gt{font:800 clamp(1.6rem,6vw,3rem)/1.1 Un;margin-bottom:16px;text-wrap:balance}
+.grp .names{font-size:clamp(.95rem,2.6vw,1.2rem)}
+.grp .names span{background:var(--p);border-radius:1.2em 1.2em 1.2em .3em}
+.grp :is(.who,.nm,.win):is(.A,.B,.C,.D,.E,.F,.H,.I,.O){color:var(--p)}
+.grp .nm{text-align:left}
+.grp .b{margin-left:0;background:#EEF1F6;color:var(--ink);border-radius:18px 18px 18px 5px}
+.grp .fin .nm{color:#C4CCDD}.grp .fin .b{background:#fff;color:var(--ink)}
+.rk{display:grid;gap:10px;margin-top:16px}
+.rk li{display:grid;grid-template-columns:minmax(5.5em,9em) 1fr auto 3em;gap:12px;align-items:center}
+@media(max-width:600px){.rk li{grid-template-columns:1fr auto 3em;gap:4px 10px}.rk i{grid-column:1/-1;grid-row:2}}
+.rk s{display:block;height:16px;min-width:3px;border-radius:0 4px 4px 0;background:var(--p)}
+.rk b,.rk em{font-variant-numeric:tabular-nums;text-align:right}.rk em{font-style:normal;color:var(--mut)}
+.cover.nop{min-height:60svh;background:var(--ink)}
+#fun .sum{margin-top:16px}

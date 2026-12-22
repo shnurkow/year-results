@@ -45,7 +45,7 @@ def sheet(k):
     for j, m in enumerate(part):
         X, Y = (j % a.cols) * W, (j // a.cols) * (H + 30); p = thumb(m)
         im.paste(p, (X + (W - p.width) // 2, Y + (H - p.height) // 2))
-        lab = f"{m['id']} {m['t'][5:10]} {m['t'][11:16]} {m.get('who', '')}{' fwd' if m.get('fwd') else ''}{' ' + m['kind'] if m['kind'] != 'photo' else ''}"
+        lab = f"{m['id']} {m['t'][5:10]} {m['t'][11:16]} {m.get('from') or m.get('who', '')}{' fwd' if m.get('fwd') else ''}{' ' + m['kind'] if m['kind'] != 'photo' else ''}"
         d.rectangle([X, Y + H, X + W - 4, Y + H + 28], fill='#2E8B57' if m['id'] in mark else '#222')
         d.text((X + 6, Y + H + 4), lab, fill='white', font=F)
     f = os.path.join(a.out, f's{k + 1:02d}.jpg'); im.save(f, quality=80); return f

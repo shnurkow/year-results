@@ -1,5 +1,5 @@
 # Ставит скилл командой из README на чистых компьютерах GitHub (Mac на чипе Apple с двумя последними версиями macOS и Linux)
-# и делает итоги крошечной выдуманной переписки: расшифровка, сборка страницы, проверки.
+# и делает итоги выдуманных переписок (пара, друзья, рабочий чат): расшифровка, сборка страницы, проверки.
 name: Проверка установки
 on:
   push:
@@ -25,3 +25,5 @@ jobs:
         run: cat install.sh | bash
       - name: Итоги выдуманной пары
         run: bash .github/smoke.sh "$CLAUDE_CONFIG_DIR/skills/year-results"
+      - name: Итоги выдуманных групп (друзья и рабочий чат)
+        run: node .github/kinds.js "$CLAUDE_CONFIG_DIR/skills/year-results"

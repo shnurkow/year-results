@@ -18,7 +18,7 @@ msg() { # номер, время, автор, содержимое
   printf '<div class="message default clearfix" id="message%s">\n<div class="body">\n<div class="pull_right date details" title="01.03.2025 %s UTC+03:00">%s</div>\n<div class="from_name">\n%s\n</div>\n%s\n</div>\n</div>\n' "$1" "$2" "${2:0:5}" "$3" "$4"; }
 {
   echo '<!DOCTYPE html><html><head><meta charset="utf-8"/></head><body><div class="page_wrap"><div class="page_body chat_page"><div class="history">'
-  msg 5001 10:00:00 'Маша Петрова' '<div class="media_wrap clearfix">
+  msg 5001 10:00:00 'Глаша Петрова' '<div class="media_wrap clearfix">
 <a class="media clearfix pull_left block_link media_voice_message" href="voice_messages/audio_1@01-03-2025.ogg">
 <div class="body">
 <div class="title bold">
@@ -30,7 +30,7 @@ Voice message
 </div>
 </a>
 </div>'
-  msg 5002 10:05:00 'Дима Иванов' '<div class="media_wrap clearfix">
+  msg 5002 10:05:00 'Родион Иванов' '<div class="media_wrap clearfix">
 <a class="photo_wrap clearfix pull_left" href="photos/photo_1@01-03-2025.jpg">
 <img class="photo" src="photos/photo_1@01-03-2025.jpg" style="width: 260px; height: 195px"/>
 </a>
@@ -38,13 +38,13 @@ Voice message
 <div class="text">
 Море!
 </div>'
-  msg 5003 10:06:00 'Маша Петрова' '<div class="text">
+  msg 5003 10:06:00 'Глаша Петрова' '<div class="text">
 пароль от вайфая: dacha2025!
 </div>'
   echo '</div></div></div></body></html>'
 } > "$E/messages.html"
 
-printf '{"year":2025,"A":{"name":"Маша","match":["Маша"]},"B":{"name":"Дима","match":["Дима"]}}' > "$D/config.json"
+printf '{"year":2025,"A":{"name":"Глаша","match":["Глаша"]},"B":{"name":"Родион","match":["Родион"]}}' > "$D/config.json"
 node "$SK/scripts/parse.js" "$D" "$E"
 "$PY" -I "$SK/scripts/transcribe.py" "$D" --kinds voice
 echo "расшифровка: $(cat "$D/voice.jsonl")"
@@ -54,8 +54,8 @@ node "$SK/scripts/chunks.js" "$D" "$W/chunks"
 
 cat > "$D/notes/03.json" <<'J'
 {"summary": "Проверка скилла.",
- "events": [{"date": "2025-03-01", "title": "Проверка", "story": "Маша записала голосовое, Дима прислал фото моря.", "photos": [5002], "weight": 3}],
- "voice": [{"id": 5001, "why": "Голосовое Маши.", "weight": 3, "story": "Проверка"}],
+ "events": [{"date": "2025-03-01", "title": "Проверка", "story": "Глаша записала голосовое, Родион прислал фото моря.", "photos": [5002], "weight": 3}],
+ "voice": [{"id": 5001, "why": "Голосовое Глаши.", "weight": 3, "story": "Проверка"}],
  "photos": [{"id": 5002, "caption": "Синее море.", "weight": 3}]}
 J
 echo '{"gallery": [5002], "videos": [], "storyVoices": {"5001": "Проверка"}}' > "$D/curate.json"

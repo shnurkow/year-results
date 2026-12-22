@@ -93,6 +93,15 @@
   "music": [],
   "food": [
    "Блюдо"
+  ],
+  "projects": [
+   {
+    "name": "Проект.",
+    "who_is": "чем кончился (для рабочего чата)"
+   }
+  ],
+  "decisions": [
+   "Решение"
   ]
  },
  "finale": [
@@ -112,5 +121,7 @@
  "skipIds": [],
  "captions": {},
  "why": {},
- "media": {}
+ "media": {},
+ "hideWords": [],
+ "noRank": false
 }
